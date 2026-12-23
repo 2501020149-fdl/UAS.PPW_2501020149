@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kalender Kegiatan Mahasiswa</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+   <!-- HEADER DAN NAVIGASI -->
+<header>
+<div class="isi">
+<p class="logo">Kemahasiswaan</p>
+<nav aria-label="Navigasi utama">
+<ul>
+<li><a href="#beranda">Beranda</a></li>
+<li><a href="#kegiatan">Kegiatan</a></li>
+<li><a href="#jadwal">Jadwal</a></li>
+<li><a href="#minat">Minat</a></li>
+</ul>
+</nav>
+</div>
+</header>
+
+<main>
+    <!-- BAGIAN PEMBUKA -->
+<section id="beranda" class="hero">
+<div class="isi">
+<h1>Kalender Kegiatan Mahasiswa</h1>
+<p>Cari kegiatan kampus yang sesuai dengan minatmu.</p>
+</div>
+</section>
+
+ <!-- RINGKASAN -->
+<section id="ringkasan" class="bagian">
+<div class="isi">
+<h2>Ringkasan</h2>
+        <p>
+          Halaman ini memuat 3 kegiatan dari 3 kategori, yaitu pengembangan diri,
+          akademik, dan sosial. Gunakan kolom pencarian atau tombol kategori untuk
+          menemukan kegiatan yang kamu minati. Waktu dan lokasi ada di tabel jadwal,
+          dan kamu bisa menyampaikan minat lewat formulir di bagian bawah.
+        </p>
+</div>
+</section>
+
+ <!-- KEGIATAN: PENCARIAN, FILTER, DAN KARTU -->
+<section id="kegiatan" class="bagian abu">
+<div class="isi">
+        <h2>Kegiatan</h2>
+        <div class="alat">
+        <div class="kolom-cari">
+        <label for="cari">Cari kegiatan</label>
+        <input type="search" id="cari" placeholder="Ketik kata kunci, contoh: seminar">
+        </div>
+
+<div class="kategori" role="group" aria-label="Filter kategori">
+<button type="button" class="tombol-kategori aktif" data-kategori="Semua" aria-pressed="true">Semua</button>
+<button type="button" class="tombol-kategori" data-kategori="Pengembangan diri" aria-pressed="false">Pengembangan diri</button>
+<button type="button" class="tombol-kategori" data-kategori="Akademik" aria-pressed="false">Akademik</button>
+<button type="button" class="tombol-kategori" data-kategori="Sosial" aria-pressed="false">Sosial</button>
+<button type="button" id="reset" class="tombol-reset">Reset</button>
+</div>
+</div>
+
+<p id="pesan-kosong" class="pesan-kosong hidden" role="status">
+Tidak ada kegiatan yang cocok. Coba kata kunci atau kategori lain.
+</p>
+
+<div class="daftar-kartu">
+<article class="kartu" data-kategori="Pengembangan diri">
+<span class="label">Pengembangan diri</span>
+<h3>Seminar karier</h3>
+<p>Dapatkan wawasan karier dan persiapan memasuki dunia kerja.</p>
+          
+</article>
+    <article class="kartu" data-kategori="Akademik">
+    <span class="label">Akademik</span>
+    <h3>Workshop portofolio</h3>
+    <p>Susun karya dan portofolio melalui kegiatan praktik.</p>
+</article>
+
+<article class="kartu" data-kategori="Sosial">
+    <span class="label">Sosial</span>
+    <h3>Aksi bersih pesisir</h3>
+    <p>Ikut menjaga kebersihan lingkungan pesisir.</p>
+</article>
+</div>
+</div>
+</section>
+
+ <!-- JADWAL KEGIATAN -->
+<section id="jadwal" class="bagian">
+<div class="isi">
+<h2>Jadwal Kegiatan</h2>
+<div class="tabel-bungkus">
+<table>
+    <caption>Waktu dan lokasi tiap kegiatan</caption>
+    <thead>
+        <tr>
+        <th scope="col">Kegiatan</th>
+        <th scope="col">Waktu</th>
+        <th scope="col">Lokasi</th>
+        </tr>
+    </thead>
+<tbody>
+     <tr>
+        <td>Seminar karier</td>
+        <td>09.00</td>
+        <td>Aula FTTK</td>
+    </tr>
+    <tr>
+        <td>Workshop portofolio</td>
+        <td>13.00</td>
+        <td>Lab Komputer</td>
+    </tr>
+    <tr>
+        <td>Aksi bersih pesisir</td>
+        <td>08.00</td>
+        <td>Titik kumpul kampus</td>
+    </tr>
+</tbody>
+</table>
+</div>
+</div>
+</section>
+
+ <!-- FORMULIR MINAT -->
+<section id="minat" class="bagian abu">
+<div class="isi">
+<h2>Formulir Minat</h2>
+<p>Isi data berikut untuk menyampaikan minatmu.</p>
+
+<form id="form-minat" novalidate>
+<div class="baris">
+<label for="nama">Nama</label>
+<input type="text" id="nama" name="nama" autocomplete="name">
+<span class="error" id="error-nama"></span>
+</div>
+
+<div class="baris">
+<label for="email">Email</label>
+<input type="email" id="email" name="email" autocomplete="email">
+<span class="error" id="error-email"></span>
+</div>
+
+<div class="baris">
+<label for="topik">Topik</label>
+<select id="topik" name="topik">
+<option value="">Pilih topik</option>
+<option value="Pendaftaran">Pendaftaran</option>
+<option value="Kolaborasi">Kolaborasi</option>
+<option value="Informasi jadwal">Informasi jadwal</option>
+</select>
+<span class="error" id="error-topik"></span>
+</div>
+
+<div class="baris">
+<label for="pesan">Pesan</label>
+<textarea id="pesan" name="pesan" rows="4"></textarea>
+<span class="error" id="error-pesan"></span>
+</div>
+
+<button type="submit" class="tombol-kirim">Kirim</button>
+</form>
+
+<p id="pesan-sukses" class="sukses hidden" role="status"></p>
+</div>
+</section>
+
+</main>
+
+ <!-- FOOTER -->
+  <footer>
+    <div class="isi">
+      <p>&copy; 2026 Unit Kemahasiswaan. Seluruh data pada halaman ini adalah data simulasi praktikum.</p>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+
+</body>
+</html>
